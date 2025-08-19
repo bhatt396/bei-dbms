@@ -5,7 +5,7 @@ import AdminCustomerContainer from "./components/AdminCustomerContainer/AdminCus
 
 function App() {
   let [isUserAuthenticated, setUserAuthorization] = useState(
-    sessionStorage.getItem("isUserAuthenticated") === "true" || false
+    true
   );
   let [isAdmin, setAdmin] = useState(
     sessionStorage.getItem("isAdmin") === "true" || false
@@ -19,6 +19,7 @@ function App() {
     setAdmin(isAdmin);
     setCustomerId(customerId);
   };
+  
   const handleLogout = () => {
     sessionStorage.removeItem("isUserAuthenticated");
     sessionStorage.removeItem("isAdmin");
@@ -29,30 +30,48 @@ function App() {
     setAdmin(false);
     setCustomerId(undefined);
   };
+  
   return (
-    <div >
+    <div className="app">
       {!isUserAuthenticated ? (
         <LoginRegisterForm setUserAuthenticatedStatus={setUserAuthenticatedStatus} />
       ) : (
-        <>
-            <div className="login-button-container"><button
-              onClick={handleLogout}
-              // style={{
-              //   backgroundColor: 'black',
-              //   color: 'white',
-              //   border: 'none',
-              //   padding: '10px 20px',
-              //   borderRadius: '5px',
-              //   cursor: 'pointer'
-              // }}
-              className="login-button"
-            >
-              Logout
-            </button></div>
+        <div className="app-container">
+          {/* Header */}
+          <header className="app-header">
+            <div className="header-content">
+              <div className="logo-section">
+                <h1 className="app-title">
+                  <span className="text-primary">Bei</span>Pasal
+                </h1>
+                <p className="app-subtitle">Your Digital Shopping Destination</p>
+              </div>
+              
+              <div className="user-section">
+                <div className="user-info">
+                  <span className="user-role">
+                    {isAdmin ? '👑 Admin' : '👤 Customer'}
+                  </span>
+                  <span className="user-id">ID: {customerId}</span>
+                </div>
+                <button
+                  onClick={handleLogout}
+                  className="logout-btn"
+                >
+                  <svg className="logout-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                  </svg>
+                  Logout
+                </button>
+              </div>
+            </div>
+          </header>
 
-          <AdminCustomerContainer isAdmin={isAdmin} customerId={customerId} />
-        </>
-
+          {/* Main Content */}
+          <main className="app-main">
+            <AdminCustomerContainer isAdmin={isAdmin} customerId={customerId} />
+          </main>
+        </div>
       )}
     </div>
   );

@@ -8,10 +8,12 @@ function Login(props) {
   let [uname, setUname] = useState("");
   let [password, setPass] = useState("");
   let [error, setError] = useState("");
+  let [isLoading, setIsLoading] = useState(false);
 
   // Adding click handler
   function handleClick() {
     if (validateInputs()) {
+      setIsLoading(true);
       const user = {
         email: uname,
         password: password,
@@ -33,11 +35,16 @@ function Login(props) {
             props.setUserAuthenticatedStatus(user ? true : false, res.data[0].userId);
           } else {
             console.log("User not available");
+            setError("Invalid credentials. Please try again.");
           }
         })
         .catch((err) => {
           console.log(err);
           console.log("error");
+          setError("Login failed. Please check your credentials and try again.");
+        })
+        .finally(() => {
+          setIsLoading(false);
         });
     }
   }
@@ -69,36 +76,70 @@ function Login(props) {
   // Function to handle changes in email input
   function changeName(event) {
     setUname(event.target.value);
+    if (error) setError(""); // Clear error when user types
   }
 
   // Function to handle changes in password input
   function changePass(event) {
     setPass(event.target.value);
+    if (error) setError(""); // Clear error when user types
   }
 
   return (
-    <>
-      <div className="login-container">
-        <h1>Login</h1>
-        <div>
-          <label>E-Mail</label>
-          <input type="text" value={uname} onChange={changeName}></input>
-        </div>
-        <div>
-          <label>Password</label>
+    <div className="login-container">
+      <div className="login-header">
+        <h2>Welcome Back! 👋</h2>
+        <p>Sign in to your account to continue shopping</p>
+      </div>
+      
+      <form onSubmit={(e) => { e.preventDefault(); handleClick(); }} className="login-form">
+        <div className="form-group">
+          <label className="form-label" htmlFor="email">
+            📧 Email Address
+          </label>
           <input
+            id="email"
+            type="email"
+            className="form-input"
+            value={uname}
+            onChange={changeName}
+            placeholder="Enter your email"
+            required
+          />
+        </div>
+        
+        <div className="form-group">
+          <label className="form-label" htmlFor="password">
+            🔒 Password
+          </label>
+          <input
+            id="password"
             type="password"
+            className="form-input"
             value={password}
             onChange={changePass}
-          ></input>
+            placeholder="Enter your password"
+            required
+          />
         </div>
+        
         {error && <div className="error-message">{error}</div>}
-        <button onClick={handleClick}>Login</button>
-        <div className="register-link" onClick={() => props.navigateToRegisterPage()}>
-          Is New User
+        
+        <button 
+          type="submit" 
+          className={`submit-btn ${isLoading ? 'loading' : ''}`}
+          disabled={isLoading}
+        >
+          {isLoading ? 'Signing In...' : '🚀 Sign In'}
+        </button>
+      </form>
+      
+      <div className="login-footer">
+        <div className="switch-link" onClick={() => props.navigateToRegisterPage()}>
+          🆕 New to BeiPasal? Create an account
         </div>
       </div>
-    </>
+    </div>
   );
 }
 

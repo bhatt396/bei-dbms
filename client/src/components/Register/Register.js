@@ -10,9 +10,12 @@ function Register(props) {
   let [pass, setPass] = useState("");
   const [isAdmin, setAdmin] = useState("0");
   const [error, setError] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
 
-  const handleUserRegistration = () => {
+  const handleUserRegistration = (e) => {
+    e.preventDefault();
     if (validateInputs()) {
+      setIsLoading(true);
       const newUser = {
         email: email,
         password: pass,
@@ -30,7 +33,13 @@ function Register(props) {
             props.navigateToLoginPage();
           }
         })
-        .catch((err) => console.log("Sorry unable to add new user"));
+        .catch((err) => {
+          console.log("Sorry unable to add new user");
+          setError("Registration failed. Please try again.");
+        })
+        .finally(() => {
+          setIsLoading(false);
+        });
     }
   };
 
@@ -65,68 +74,130 @@ function Register(props) {
     setAdmin(adminValue);
   };
 
+  const clearError = () => {
+    if (error) setError("");
+  };
+
   return (
     <div className="register-container">
-      <h1>Register</h1>
-      <div>
-        <label>E-Mail</label>
-        <input
-          type="text"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-        ></input>
+      <div className="register-header">
+        <h2>Join BeiPasal! 🎉</h2>
+        <p>Create your account and start shopping today</p>
       </div>
-      <div>
-        <label>First Name</label>
-        <input
-          type="text"
-          value={fname}
-          onChange={(e) => setFname(e.target.value)}
-        ></input>
-      </div>
-      <div>
-        <label>Last Name</label>
-        <input
-          type="text"
-          value={lname}
-          onChange={(e) => setLname(e.target.value)}
-        ></input>
-      </div>
-      <div>
-        <label>Password</label>
-        <input
-          type="password"
-          value={pass}
-          onChange={(e) => setPass(e.target.value)}
-        ></input>
-      </div>
-      {error && <div className="error-message">{error}</div>}
-      <div className="radio-group">
-        <input
-          type="radio"
-          id="customer"
-          name="role"
-          value="0"
-          checked={isAdmin === "0"}
-          onChange={() => updateAdmin("0")}
-        />
-        <label htmlFor="customer">Customer</label>
-        <br />
-        <input
-          type="radio"
-          id="admin"
-          name="role"
-          value="1"
-          checked={isAdmin === "1"}
-          onChange={() => updateAdmin("1")}
-        />
-        <label htmlFor="admin">Admin</label>
-      </div>
-      <div>
-        <button onClick={handleUserRegistration}>Register</button>
-      </div>
-      <div className="login-link" onClick={() => props.navigateToLoginPage()}>
-        Already Logged In User
+      
+      <form onSubmit={handleUserRegistration} className="register-form">
+        <div className="form-row">
+          <div className="form-group">
+            <label className="form-label" htmlFor="fname">
+              👤 First Name
+            </label>
+            <input
+              id="fname"
+              type="text"
+              className="form-input"
+              value={fname}
+              onChange={(e) => { setFname(e.target.value); clearError(); }}
+              placeholder="Enter your first name"
+              required
+            />
+          </div>
+          
+          <div className="form-group">
+            <label className="form-label" htmlFor="lname">
+              👤 Last Name
+            </label>
+            <input
+              id="lname"
+              type="text"
+              className="form-input"
+              value={lname}
+              onChange={(e) => { setLname(e.target.value); clearError(); }}
+              placeholder="Enter your last name"
+              required
+            />
+          </div>
+        </div>
+        
+        <div className="form-group">
+          <label className="form-label" htmlFor="email">
+            📧 Email Address
+          </label>
+          <input
+            id="email"
+            type="email"
+            className="form-input"
+            value={email}
+            onChange={(e) => { setEmail(e.target.value); clearError(); }}
+            placeholder="Enter your email address"
+            required
+          />
+        </div>
+        
+        <div className="form-group">
+          <label className="form-label" htmlFor="password">
+            🔒 Password
+          </label>
+          <input
+            id="password"
+            type="password"
+            className="form-input"
+            value={pass}
+            onChange={(e) => { setPass(e.target.value); clearError(); }}
+            placeholder="Create a strong password"
+            required
+          />
+        </div>
+        
+        <div className="form-group">
+          <label className="form-label">👑 Account Type</label>
+          <div className="role-selector">
+            <label className="role-option">
+              <input
+                type="radio"
+                name="role"
+                value="0"
+                checked={isAdmin === "0"}
+                onChange={() => updateAdmin("0")}
+                className="role-radio"
+              />
+              <span className="role-label">
+                <span className="role-icon">🛒</span>
+                Customer
+              </span>
+            </label>
+            
+            <label className="role-option">
+              <input
+                type="radio"
+                name="role"
+                value="1"
+                checked={isAdmin === "1"}
+                onChange={() => updateAdmin("1")}
+                className="role-radio"
+              />
+              <span className="role-label">
+                <span className="role-icon">👑</span>
+                Admin
+              </span>
+            </label>
+          </div>
+        </div>
+        
+        {error && <div className="error-message">{error}</div>}
+        
+        <button 
+          type="submit" 
+          className={`submit-btn ${isLoading ? 'loading' : ''}`}
+          disabled={isLoading}
+        >
+          {isLoading ? 'Creating Account...' : '🚀 Create Account'}
+        </button>
+      </form>
+      
+      <div className="register-footer">
+        <div className="switch-link" onClick={() => props.navigateToLoginPage()}>
+          🔐 Already have an account? Sign in here
+        </div>
       </div>
     </div>
   );

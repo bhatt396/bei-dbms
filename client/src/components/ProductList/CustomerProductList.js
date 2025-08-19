@@ -8,8 +8,10 @@ const ProductListCustomer = (props) => {
   const [cartProducts, setCartProducts] = useState([]);
   const customerId = sessionStorage.getItem("customerId");
   const [address, setAddress] = useState("");
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
+    setIsLoading(true);
     axios
       .get(`${getBaseURL()}api/products`)
       .then((res) => {
@@ -22,10 +24,17 @@ const ProductListCustomer = (props) => {
             let productsInCart = responseCart.data;
             setCartProducts(productsInCart);
             setProductList(res.data);
+            setIsLoading(false);
           })
-          .catch((err) => console.log("Error occurred"));
+          .catch((err) => {
+            console.log("Error occurred");
+            setIsLoading(false);
+          });
       })
-      .catch((err) => console.log("Error"));
+      .catch((err) => {
+        console.log("Error");
+        setIsLoading(false);
+      });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -88,6 +97,7 @@ const ProductListCustomer = (props) => {
     });
     setProductList(updatedList);
   };
+  
   const buyProducts = () => {
     // Retrieve JWT token from session storage
     const token = sessionStorage.getItem('jwt_token');
@@ -130,62 +140,72 @@ const ProductListCustomer = (props) => {
     }
   };
 
-
   const updateAddress = (updatedAddress) => {
     setAddress(updatedAddress);
   };
 
-  return (
-    <>
-      <div className="product-list-container">
-        <div>
-          <h1>Products</h1>
-        </div>
-        <table>
-          <thead>
-            <tr>
-              <th>Id</th>
-              <th>Name</th>
-              <th>Price</th>
-              <th>No. of Items</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            {productList.map((product) => {
-              return (
-                <>
-                  <tr key={product.productId}>
-                    <td>{product.productId}</td>
-                    <td>{product.name}</td>
-                    <td>{product.price}</td>
-                    <td>
-                      <input
-                        type="number"
-                        value={product.quantity}
-                        min="0"
-                        placeholder="Quantity"
-                        onChange={(e) =>
-                          updateProductQuantity(e, product.productId)
-                        }
-                      ></input>
-                    </td>
-                    <td>
-                      <button
-                        onClick={() => {
-                          addToCart(product);
-                        }}
-                      >
-                        Add to Cart
-                      </button>
-                    </td>
-                  </tr>
-                </>
-              );
-            })}
-          </tbody>
-        </table>
+  if (isLoading) {
+    return (
+      <div className="loading-container">
+        <div className="loading-spinner"></div>
+        <p>Loading products...</p>
       </div>
+    );
+  }
+
+  return (
+    <div className="product-list-page">
+      <div className="page-header">
+        <div className="header-content">
+          <h1 className="page-title">🛍️ Available Products</h1>
+          <p className="page-subtitle">Discover amazing products and add them to your cart</p>
+        </div>
+      </div>
+
+      <div className="product-grid">
+        {productList.map((product) => (
+          <div key={product.productId} className="product-card">
+            <div className="product-image">
+              <div className="product-placeholder">
+                <span className="product-icon">📦</span>
+              </div>
+            </div>
+            
+            <div className="product-info">
+              <h3 className="product-name">{product.name}</h3>
+              <div className="product-price">
+                <span className="currency">$</span>
+                <span className="amount">{product.price}</span>
+              </div>
+              
+              <div className="product-actions">
+                <div className="quantity-input">
+                  <label htmlFor={`qty-${product.productId}`}>Quantity:</label>
+                  <input
+                    id={`qty-${product.productId}`}
+                    type="number"
+                    value={product.quantity}
+                    min="0"
+                    max="99"
+                    placeholder="0"
+                    onChange={(e) => updateProductQuantity(e, product.productId)}
+                    className="quantity-field"
+                  />
+                </div>
+                
+                <button
+                  className={`add-to-cart-btn ${product.quantity > 0 ? 'active' : 'disabled'}`}
+                  onClick={() => addToCart(product)}
+                  disabled={product.quantity <= 0}
+                >
+                  {product.quantity > 0 ? '🛒 Add to Cart' : 'Select Quantity'}
+                </button>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
       <ShoppingCart
         cartProducts={cartProducts}
         removeProduct={removeProduct}
@@ -193,7 +213,7 @@ const ProductListCustomer = (props) => {
         address={props.address}
         updateAddress={updateAddress}
       />
-    </>
+    </div>
   );
 };
 

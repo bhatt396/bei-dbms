@@ -7,6 +7,7 @@ import { useState } from "react";
 
 function LoginRegisterContainer(props) {
     const [isRegisterUser, setRegisteredUser] = useState(true)
+    
     const navigateToLoginPage = () => {
         setRegisteredUser(true);
     };
@@ -14,14 +15,35 @@ function LoginRegisterContainer(props) {
     const navigateToRegisterPage = () => {
         setRegisteredUser(false);
     };
+    
     return (
         <div className="login-Register-container">
             <div className="form-container">
                 <div className="logo">
-                    <img src={logo} alt="Logo" />
+                    <img src={logo} alt="E-Cart Logo" />
                 </div>
+                
+                {/* Tab Navigation */}
+                <div className="auth-tabs">
+                    <button 
+                        className={`auth-tab ${isRegisterUser ? 'active' : ''}`}
+                        onClick={navigateToLoginPage}
+                    >
+                        🔐 Login
+                    </button>
+                    <button 
+                        className={`auth-tab ${!isRegisterUser ? 'active' : ''}`}
+                        onClick={navigateToRegisterPage}
+                    >
+                        ✨ Register
+                    </button>
+                </div>
+                
                 {isRegisterUser ? (
-                    <Login navigateToRegisterPage={navigateToRegisterPage} setUserAuthenticatedStatus={props.setUserAuthenticatedStatus} />
+                    <Login 
+                        navigateToRegisterPage={navigateToRegisterPage} 
+                        setUserAuthenticatedStatus={props.setUserAuthenticatedStatus} 
+                    />
                 ) : (
                     <Register navigateToLoginPage={navigateToLoginPage} />
                 )}

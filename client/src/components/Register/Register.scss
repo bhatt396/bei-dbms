@@ -1,77 +1,342 @@
-// Register.scss
+/* Register.scss - Modern Registration Form Styling */
 
 .register-container {
-    max-width: 400px;
-    margin: 0 auto;
-    padding: 20px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-    background-color: #f9f9f9;
+  width: 100%;
+  animation: fadeIn 0.6s ease-out;
+}
 
-    h1 {
-        text-align: center;
-        margin-bottom: 20px;
-    }
+.register-header {
+  text-align: center;
+  margin-bottom: var(--spacing-8);
+}
 
-    label {
-        display: block;
-        margin-bottom: 5px;
-        font-weight: bold;
-    }
+.register-header h2 {
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+  color: var(--gray-800);
+  margin: 0 0 var(--spacing-2) 0;
+  background: linear-gradient(135deg, var(--secondary-color) 0%, var(--secondary-dark) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
 
-    input[type="text"],
-    input[type="password"] {
-        width: 100%;
-        padding: 10px;
-        margin-bottom: 15px;
-        border: 1px solid #ccc;
-        border-radius: 3px;
-        box-sizing: border-box;
-    }
+.register-header p {
+  color: var(--gray-600);
+  font-size: var(--font-size-sm);
+  margin: 0;
+  font-weight: 500;
+}
 
-    input[type="radio"] {
-        display: inline-block;
-        margin-right: 5px;
-        vertical-align: middle;
-    }
+.register-form {
+  margin-bottom: var(--spacing-6);
+}
 
-    button {
-        width: 100%;
-        padding: 10px;
-        background-color: #28a745;
-        color: #fff;
-        border: none;
-        border-radius: 3px;
-        margin-top: 10px;
-        cursor: pointer;
-        transition: background-color 0.3s ease;
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-4);
+  margin-bottom: var(--spacing-5);
+}
 
-        &:hover {
-            background-color: #218838;
-        }
-    }
+.form-group {
+  margin-bottom: var(--spacing-5);
+}
 
-    .login-link {
-        text-align: center;
-        margin-top: 10px;
-        color: #007bff;
-        cursor: pointer;
-        transition: color 0.3s ease;
+.form-label {
+  display: block;
+  margin-bottom: var(--spacing-2);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--gray-700);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
 
-        &:hover {
-            color: #0056b3;
-        }
-    }
+.form-input {
+  width: 100%;
+  padding: var(--spacing-4);
+  border: 2px solid var(--gray-200);
+  border-radius: var(--radius-lg);
+  font-size: var(--font-size-base);
+  transition: all var(--transition-fast);
+  background: var(--white);
+  color: var(--gray-800);
+  box-shadow: var(--shadow-sm);
+}
 
-    .radio-group {
-        display: flex
-    }
+.form-input:focus {
+  outline: none;
+  border-color: var(--secondary-color);
+  box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.1);
+  transform: translateY(-1px);
+}
 
-    .error-message {
-        color: red;
-        margin-top: 5px;
-        font-size: 14px;
-        margin-bottom: 10px;
-    }
+.form-input::placeholder {
+  color: var(--gray-400);
+  font-style: italic;
+}
+
+.form-input:invalid {
+  border-color: var(--error);
+}
+
+.form-input:valid {
+  border-color: var(--success);
+}
+
+/* Role Selector */
+.role-selector {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-4);
+  margin-top: var(--spacing-3);
+}
+
+.role-option {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  padding: var(--spacing-3);
+  border: 2px solid var(--gray-200);
+  border-radius: var(--radius-lg);
+  transition: all var(--transition-fast);
+  background: var(--white);
+}
+
+.role-option:hover {
+  border-color: var(--secondary-color);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.role-radio {
+  margin-right: var(--spacing-3);
+  transform: scale(1.2);
+  accent-color: var(--secondary-color);
+}
+
+.role-label {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  font-weight: 600;
+  color: var(--gray-700);
+  font-size: var(--font-size-sm);
+}
+
+.role-icon {
+  font-size: var(--font-size-lg);
+}
+
+/* Selected Role State */
+.role-option input[type="radio"]:checked + .role-label {
+  color: var(--secondary-color);
+}
+
+.role-option input[type="radio"]:checked {
+  border-color: var(--secondary-color);
+}
+
+.role-option:has(input[type="radio"]:checked) {
+  border-color: var(--secondary-color);
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.1) 0%, rgba(217, 119, 6, 0.1) 100%);
+  box-shadow: var(--shadow-md);
+}
+
+/* Submit Button */
+.submit-btn {
+  width: 100%;
+  padding: var(--spacing-4);
+  background: linear-gradient(135deg, var(--secondary-color) 0%, var(--secondary-dark) 100%);
+  color: var(--white);
+  border: none;
+  border-radius: var(--radius-lg);
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  box-shadow: var(--shadow-md);
+  position: relative;
+  overflow: hidden;
+  margin-top: var(--spacing-4);
+}
+
+.submit-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left var(--transition-slow);
+}
+
+.submit-btn:hover::before {
+  left: 100%;
+}
+
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+  background: linear-gradient(135deg, var(--secondary-dark) 0%, var(--gray-700) 100%);
+}
+
+.submit-btn:active {
+  transform: translateY(0);
+}
+
+.submit-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Loading State */
+.submit-btn.loading {
+  pointer-events: none;
+  opacity: 0.8;
+}
+
+.submit-btn.loading::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  border: 2px solid transparent;
+  border-top: 2px solid var(--white);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Error Message */
+.error-message {
+  background: linear-gradient(135deg, var(--error) 0%, #dc2626 100%);
+  color: var(--white);
+  padding: var(--spacing-3) var(--spacing-4);
+  border-radius: var(--radius-lg);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  margin-bottom: var(--spacing-4);
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  animation: shake 0.5s ease-in-out;
+  border-left: 4px solid var(--white);
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+/* Register Footer */
+.register-footer {
+  text-align: center;
+  margin-top: var(--spacing-6);
+}
+
+.switch-link {
+  display: inline-block;
+  color: var(--secondary-color);
+  text-decoration: none;
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  padding: var(--spacing-2) var(--spacing-4);
+  border-radius: var(--radius-md);
+  border: 2px solid transparent;
+}
+
+.switch-link:hover {
+  color: var(--secondary-dark);
+  background: var(--gray-100);
+  border-color: var(--secondary-color);
+  transform: translateY(-1px);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  
+  .role-selector {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .register-header h2 {
+    font-size: var(--font-size-xl);
+  }
+  
+  .form-input {
+    padding: var(--spacing-3);
+  }
+  
+  .submit-btn {
+    padding: var(--spacing-3);
+  }
+  
+  .role-option {
+    padding: var(--spacing-2);
+  }
+}
+
+/* Focus States for Accessibility */
+.form-input:focus-visible {
+  outline: 2px solid var(--secondary-color);
+  outline-offset: 2px;
+}
+
+.submit-btn:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 2px;
+}
+
+.role-option:focus-within {
+  outline: 2px solid var(--secondary-color);
+  outline-offset: 2px;
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  .form-input {
+    background: var(--gray-800);
+    color: var(--white);
+    border-color: var(--gray-600);
+  }
+  
+  .form-input::placeholder {
+    color: var(--gray-400);
+  }
+  
+  .register-header h2 {
+    color: var(--white);
+  }
+  
+  .register-header p {
+    color: var(--gray-300);
+  }
+  
+  .role-option {
+    background: var(--gray-800);
+    border-color: var(--gray-600);
+  }
+  
+  .role-label {
+    color: var(--gray-300);
+  }
 }

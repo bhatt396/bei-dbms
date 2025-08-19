@@ -12,7 +12,8 @@ exports.register = (email, password, isAdmin, fname, lname) => {
             "SELECT * FROM users WHERE email = ?",
             [email],
             (err, results) => {
-                if (err) {
+              if (err) {
+                    console.log("eerror",err.message)
                     reject(err);
                 } else {
                     if (results.length > 0) {

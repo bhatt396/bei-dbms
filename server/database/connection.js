@@ -1,38 +1,41 @@
 // database/connection.js
 const mysql2 = require("mysql2");
-require('dotenv').config(); // Load environment variables from .env file
+require("dotenv").config();
 
 let connectionParams;
 
-// Use flag to toggle between localhost and server configurations
-const useLocalhost = process.env.USE_LOCALHOST === 'true';
+// Decide whether to use local or server DB
+const useLocalhost = process.env.USE_LOCALHOST === "true";
 
 if (useLocalhost) {
-    console.log("Inside local")
-    connectionParams = {
-        user: "root",
-        host: "localhost",
-        password: "",
-        database: "e_commerce",
-    };
+  console.log("Connecting to local MySQL...");
+  connectionParams = {
+    user: "root",
+    host: "localhost",
+    password: "",
+    database: "e_commerce",
+  };
 } else {
-    connectionParams = {
-        user: process.env.DB_SERVER_USER,
-        host: process.env.DB_SERVER_HOST,
-        password: process.env.DB_SERVER_PASSWORD,
-        database: process.env.DB_SERVER_DATABASE,
-    };
+  console.log("Connecting to remote MySQL...");
+  connectionParams = {
+    user: process.env.DB_SERVER_USER,
+    host: process.env.DB_SERVER_HOST,
+    password: process.env.DB_SERVER_PASSWORD,
+    database: process.env.DB_SERVER_DATABASE,
+  };
 }
 
+// Create a pool (better than single connection for apps)
+const pool = mysql2.createPool(connectionParams);
 
-
-const pool = mysql2.createConnection(connectionParams);
-
-pool.connect((err) => {
-    if (err) console.log(err.message);
-    else console.log("DB Connection Done")
+// Test connection
+pool.getConnection((err, connection) => {
+  if (err) {
+    console.error("❌ DB Connection Failed:", err.message);
+  } else {
+    console.log("✅ DB Connection Successful!");
+    connection.release(); // release back to pool
+  }
 });
 
-// Export the pool
-module.exports = pool;
-
+module.exports = pool.promise(); 
