@@ -25,10 +25,13 @@ function Register(props) {
       };
 
       let url = `${getBaseURL()}api/users/register`;
+      console.log("url", url);
       axios
         .post(url, { ...newUser })
         .then((res) => {
+          console.log("res", res);
           if (res.data != null) {
+            sessionStorage.setItem("isUserAuthenticated", "true");
             console.log("User registered successfully");
             props.navigateToLoginPage();
           }

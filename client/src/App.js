@@ -5,7 +5,7 @@ import AdminCustomerContainer from "./components/AdminCustomerContainer/AdminCus
 
 function App() {
   let [isUserAuthenticated, setUserAuthorization] = useState(
-    true
+    sessionStorage.getItem("isUserAuthenticated") === "true" || false
   );
   let [isAdmin, setAdmin] = useState(
     sessionStorage.getItem("isAdmin") === "true" || false

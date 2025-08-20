@@ -12,7 +12,7 @@ if (useLocalhost) {
   connectionParams = {
     user: "root",
     host: "localhost",
-    password: "",
+    password: "Sagar@12345",
     database: "e_commerce",
   };
 } else {
@@ -25,6 +25,7 @@ if (useLocalhost) {
   };
 }
 
+console.log(connectionParams);
 // Create a pool (better than single connection for apps)
 const pool = mysql2.createPool(connectionParams);
 

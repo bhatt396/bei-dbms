@@ -2,35 +2,29 @@
 
 const pool = require("../database/connection");
 
-exports.getAllProducts = () => {
-    return new Promise((resolve, reject) => {
-        pool.query("SELECT * FROM product;", (err, result) => {
-            if (err) {
-                reject(err);
-            } else {
-                resolve(result);
-            }
-        });
-    });
+exports.getAllProducts = async () => {
+    try {
+        const [rows] = await pool.query("SELECT * FROM product;");
+        return rows;
+    } catch (error) {
+        throw error;
+    }
 };
 
 
-exports.getProductDetailsById = (productId) => {
-    return new Promise((resolve, reject) => {
+exports.getProductDetailsById = async (productId) => {
+    try {
         const query =
             "SELECT * FROM product WHERE productId = ?";
-        pool.query(query, [productId], (err, result) => {
-            if (err) {
-                reject(err);
-            } else {
-                resolve(result);
-            }
-        });
-    });
+        const [rows] = await pool.query(query, [productId]);
+        return rows;
+    } catch (error) {
+        throw error;
+    }
 };
 
-exports.allOrderByProductId = (productId) => {
-    return new Promise((resolve, reject) => {
+exports.allOrderByProductId = async (productId) => {
+    try {
         const query =
             "SELECT O.orderId, U.fname, U.lname, O.createdDate, PIN.quantity, PIN.totalPrice " +
             "FROM users U INNER JOIN orders O on U.userId  = O.userId " +
@@ -38,57 +32,43 @@ exports.allOrderByProductId = (productId) => {
             "INNER JOIN product P on PIN.productId = P.productId " +
             "WHERE PIN.productId = ?;";
 
-        pool.query(query, [productId], (err, result) => {
-            if (err) {
-                reject(err);
-            } else {
-                resolve(result);
-            }
-        });
-    });
+        const [rows] = await pool.query(query, [productId]);
+        return rows;
+    } catch (error) {
+        throw error;
+    }
 };
 
 
-exports.createProduct = (name, price, description) => {
-    return new Promise((resolve, reject) => {
-        pool.query(
+exports.createProduct = async (name, price, description) => {
+    try {
+        const [result] = await pool.query(
             "INSERT INTO product (name, price, description) VALUES (?,?,?);",
-            [name, price, description],
-            (err, result) => {
-                if (err) {
-                    reject(err);
-                } else {
-                    resolve(result);
-                }
-            }
+            [name, price, description]
         );
-    });
+        return result;
+    } catch (error) {
+        throw error;
+    }
 };
 
-exports.updateProduct = (productId, name, price, description) => {
-    return new Promise((resolve, reject) => {
-        pool.query(
+exports.updateProduct = async (productId, name, price, description) => {
+    try {
+        const [result] = await pool.query(
             "UPDATE product SET name = ?, price = ?, description = ? WHERE productId = ?",
-            [name, price, description, productId],
-            (err, result) => {
-                if (err) {
-                    reject(err);
-                } else {
-                    resolve(result);
-                }
-            }
+            [name, price, description, productId]
         );
-    });
+        return result;
+    } catch (error) {
+        throw error;
+    }
 };
 
-exports.deleteProduct = (productId) => {
-    return new Promise((resolve, reject) => {
-        pool.query("DELETE FROM product WHERE productId = ?", [productId], (err, result) => {
-            if (err) {
-                reject(err);
-            } else {
-                resolve(result);
-            }
-        });
-    });
+exports.deleteProduct = async (productId) => {
+    try {
+        const [result] = await pool.query("DELETE FROM product WHERE productId = ?", [productId]);
+        return result;
+    } catch (error) {
+        throw error;
+    }
 };

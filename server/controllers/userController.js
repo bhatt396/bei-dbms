@@ -10,7 +10,7 @@ exports.register = (req, res) => {
             res.send(result);
         })
         .catch(err => {
-            console.error(err.message);
+            console.error("Error registering user.", err.message);
             res.status(500).send("Error registering user.");
         });
 };
