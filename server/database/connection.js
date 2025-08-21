@@ -1,4 +1,3 @@
-// database/connection.js
 const mysql2 = require("mysql2");
 require("dotenv").config();
 
@@ -10,10 +9,10 @@ const useLocalhost = process.env.USE_LOCALHOST === "true";
 if (useLocalhost) {
   console.log("Connecting to local MySQL...");
   connectionParams = {
-    user: "root",
+    user: "bhaskar",
     host: "localhost",
-    password: "Sagar@12345",
-    database: "e_commerce",
+    password: "password123",
+    database: "bei_dbms",
   };
 } else {
   console.log("Connecting to remote MySQL...");
@@ -26,7 +25,8 @@ if (useLocalhost) {
 }
 
 console.log(connectionParams);
-// Create a pool (better than single connection for apps)
+
+// Create a pool
 const pool = mysql2.createPool(connectionParams);
 
 // Test connection
@@ -35,8 +35,8 @@ pool.getConnection((err, connection) => {
     console.error("❌ DB Connection Failed:", err.message);
   } else {
     console.log("✅ DB Connection Successful!");
-    connection.release(); // release back to pool
+    connection.release();
   }
 });
 
-module.exports = pool.promise(); 
+module.exports = pool.promise();
